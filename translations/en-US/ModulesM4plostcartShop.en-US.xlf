@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="module" source-language="en-US" target-language="en-US" datatype="plaintext">
+    <body>
+      <trans-unit id="51364da0dfcb08d9cbd668f560475f19">
+        <source>The products you selected are still waiting in your cart at {shop_name}. We saved them for you, so you can come back to your order whenever you like.</source>
+        <target>The products you selected are still waiting in your cart at {shop_name}. We saved them for you, so you can come back to your order whenever you like.</target>
+      </trans-unit>
+      <trans-unit id="c5d28b0e850b32bbd510180e22629559">
+        <source>Use the code {code} for your {discount} percent discount. It is valid until {date}, {time}.</source>
+        <target>Use the code {code} for your {discount} percent discount. It is valid until {date}, {time}.</target>
+      </trans-unit>
+      <trans-unit id="6cca253300e2cd53dcb4f8eb810844d0">
+        <source>Return to cart</source>
+        <target>Return to cart</target>
+      </trans-unit>
+      <trans-unit id="32f95980bde52eb262ecbcfef4614a83">
+        <source>Questions about a product or delivery? Reply to this message and we will gladly help.</source>
+        <target>Questions about a product or delivery? Reply to this message and we will gladly help.</target>
+      </trans-unit>
+      <trans-unit id="121401ccf0e3e23bcefe6a454f0f0601">
+        <source>Abandoned cart</source>
+        <target>Abandoned cart</target>
+      </trans-unit>
+      <trans-unit id="5b4492cb5fb0f42f1bc22d0e87276239">
+        <source>%d pcs</source>
+        <target>%d pcs</target>
+      </trans-unit>
+      <trans-unit id="96b0141273eabab320119c467cdcaf17">
+        <source>Total</source>
+        <target>Total</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

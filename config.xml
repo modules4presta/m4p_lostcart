@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<module>
+	<name>m4p_lostcart</name>
+	<displayName><![CDATA[M4P Abandoned Cart Reminders]]></displayName>
+	<version><![CDATA[2.5.0]]></version>
+	<description><![CDATA[Sends reminder e-mails with an optional one-time discount code to customers who left products in the cart.]]></description>
+	<author><![CDATA[Modules4Presta]]></author>
+	<tab><![CDATA[emailing]]></tab>
+	<is_configurable>1</is_configurable>
+	<need_instance>0</need_instance>
+</module>

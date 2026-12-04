@@ -1,0 +1,7 @@
+Hello {firstname},
+
+{html_text}
+
+{url}
+
+{shop_name} – {shop_url}

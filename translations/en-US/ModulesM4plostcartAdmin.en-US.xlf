@@ -1,0 +1,295 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="module" source-language="en-US" target-language="en-US" datatype="plaintext">
+    <body>
+      <trans-unit id="12b41d52dd7431c75090f7933b711bfc">
+        <source>M4P Abandoned Cart Reminders</source>
+        <target>M4P Abandoned Cart Reminders</target>
+      </trans-unit>
+      <trans-unit id="bc8c5c0e5548cf0232cd4c99b3ec1b55">
+        <source>Sends reminder e-mails with an optional one-time discount code to customers who left products in the cart.</source>
+        <target>Sends reminder e-mails with an optional one-time discount code to customers who left products in the cart.</target>
+      </trans-unit>
+      <trans-unit id="b9abbe112d612ca415138e67bbbe2b27">
+        <source>Your products are waiting in the cart</source>
+        <target>Your products are waiting in the cart</target>
+      </trans-unit>
+      <trans-unit id="b4f202121b2381022d757de80b7cabc1">
+        <source>Reminder: the products in your cart</source>
+        <target>Reminder: the products in your cart</target>
+      </trans-unit>
+      <trans-unit id="9a7e58ee13cb727cb7c4acc68f4cafe5">
+        <source>Settings saved.</source>
+        <target>Settings saved.</target>
+      </trans-unit>
+      <trans-unit id="45891f43936e768d09b642d0414f7e8c">
+        <source>The rule was deleted.</source>
+        <target>The rule was deleted.</target>
+      </trans-unit>
+      <trans-unit id="bc40382b9ead467678af3ef3d376d376">
+        <source>The status was changed.</source>
+        <target>The status was changed.</target>
+      </trans-unit>
+      <trans-unit id="581a08b7a5bed9b7a14d43c8c13a9144">
+        <source>The rule was saved.</source>
+        <target>The rule was saved.</target>
+      </trans-unit>
+      <trans-unit id="717fd50960bfa467d9eb3c71f6f9c0d7">
+        <source>The rule was not saved.</source>
+        <target>The rule was not saved.</target>
+      </trans-unit>
+      <trans-unit id="1c2dcf4a8f6533a5fb2544522479a98f">
+        <source>Sent e-mails</source>
+        <target>Sent e-mails</target>
+      </trans-unit>
+      <trans-unit id="8a6b6720d6073ec8e06ddde8ddf1fa81">
+        <source>Cron runs</source>
+        <target>Cron runs</target>
+      </trans-unit>
+      <trans-unit id="2f47901af231c2bfae1e437fe5f43397">
+        <source>Edit rule</source>
+        <target>Edit rule</target>
+      </trans-unit>
+      <trans-unit id="39567c78b6d13fd92f369db9977a97fb">
+        <source>New rule</source>
+        <target>New rule</target>
+      </trans-unit>
+      <trans-unit id="4e34978a18abc8c6e5fe1586bc51160a">
+        <source>Abandoned cart rules</source>
+        <target>Abandoned cart rules</target>
+      </trans-unit>
+      <trans-unit id="44fdec47036f482b68b748f9d786801b">
+        <source>days</source>
+        <target>days</target>
+      </trans-unit>
+      <trans-unit id="73cdddd7730abfc13a55efb9f5685a3b">
+        <source>hours</source>
+        <target>hours</target>
+      </trans-unit>
+      <trans-unit id="640fd0cc0ffa0316ae087652871f4486">
+        <source>minutes</source>
+        <target>minutes</target>
+      </trans-unit>
+      <trans-unit id="93cba07454f06a4a960172bbd6e2a435">
+        <source>Yes</source>
+        <target>Yes</target>
+      </trans-unit>
+      <trans-unit id="bafd7322c6e97d25b6299b5d6fe8920b">
+        <source>No</source>
+        <target>No</target>
+      </trans-unit>
+      <trans-unit id="3e0205bed4ea414e4e63bde2375c9171">
+        <source>Test messages were sent.</source>
+        <target>Test messages were sent.</target>
+      </trans-unit>
+      <trans-unit id="76052c9665aa0dd3558ca335b2484638">
+        <source>Enter at least one e-mail address.</source>
+        <target>Enter at least one e-mail address.</target>
+      </trans-unit>
+      <trans-unit id="0608e402d71270f81e244da683819b0e">
+        <source>The request failed.</source>
+        <target>The request failed.</target>
+      </trans-unit>
+      <trans-unit id="e4b0c2b6d59cb4cf3e169a9886008087">
+        <source>Sending</source>
+        <target>Sending</target>
+      </trans-unit>
+      <trans-unit id="26c9e363a5e66b4b4e6d1c0117f56896">
+        <source>Reminders are sent by a cron job. Without cron, use the Send reminders now button at least once a day.</source>
+        <target>Reminders are sent by a cron job. Without cron, use the Send reminders now button at least once a day.</target>
+      </trans-unit>
+      <trans-unit id="ce32cb6c972479c4eda547513f812a26">
+        <source>Reminders, every 10 minutes:</source>
+        <target>Reminders, every 10 minutes:</target>
+      </trans-unit>
+      <trans-unit id="22790894bea47ec65129398b261aeca0">
+        <source>Removal of the discount codes this module created more than 7 days ago, once a day:</source>
+        <target>Removal of the discount codes this module created more than 7 days ago, once a day:</target>
+      </trans-unit>
+      <trans-unit id="9eab6be68839aa6255367a45f6ef2691">
+        <source>Send reminders now</source>
+        <target>Send reminders now</target>
+      </trans-unit>
+      <trans-unit id="0a3f8dae3da8158a058cdf952977e269">
+        <source>Test e-mail addresses</source>
+        <target>Test e-mail addresses</target>
+      </trans-unit>
+      <trans-unit id="6776b2468395fcacc34d08fdae79100a">
+        <source>One address per line. Every enabled rule sends one test message to each address.</source>
+        <target>One address per line. Every enabled rule sends one test message to each address.</target>
+      </trans-unit>
+      <trans-unit id="43d591a581c1fc754beaf0c7bb535a47">
+        <source>Save and send test messages</source>
+        <target>Save and send test messages</target>
+      </trans-unit>
+      <trans-unit id="f4f70727dc34561dfde1a3c529b6205c">
+        <source>Settings</source>
+        <target>Settings</target>
+      </trans-unit>
+      <trans-unit id="9e6aa9768449fbc56fc2f619ed1c2c93">
+        <source>Remind carts created since</source>
+        <target>Remind carts created since</target>
+      </trans-unit>
+      <trans-unit id="79f925d1659c9897ef9f784924b8c9d2">
+        <source>Only customers with marketing consent</source>
+        <target>Only customers with marketing consent</target>
+      </trans-unit>
+      <trans-unit id="d1a2d4f8ce430cbd4cc4b0dffd86308f">
+        <source>Reminders go only to customers subscribed to the newsletter or opted in to partner offers.</source>
+        <target>Reminders go only to customers subscribed to the newsletter or opted in to partner offers.</target>
+      </trans-unit>
+      <trans-unit id="dc256b6ebf03ad6cb7ac2ef64e2f3c06">
+        <source>Allow combining with other discounts</source>
+        <target>Allow combining with other discounts</target>
+      </trans-unit>
+      <trans-unit id="8274ff8732dbd2601191a75d2cbb3a7e">
+        <source>Limit the discount to one category</source>
+        <target>Limit the discount to one category</target>
+      </trans-unit>
+      <trans-unit id="3adbdb3ac060038aa0e6e6c138ef9873">
+        <source>Category</source>
+        <target>Category</target>
+      </trans-unit>
+      <trans-unit id="c9cc8cce247e49bae79f15173ce97354">
+        <source>Save</source>
+        <target>Save</target>
+      </trans-unit>
+      <trans-unit id="2eb09636688760684ee6307bf2153820">
+        <source>Customers who received a reminder</source>
+        <target>Customers who received a reminder</target>
+      </trans-unit>
+      <trans-unit id="20db0bfeecd8fe60533206a2b5e9891a">
+        <source>First name</source>
+        <target>First name</target>
+      </trans-unit>
+      <trans-unit id="8d3f5eff9c40ee315d452392bed5309b">
+        <source>Last name</source>
+        <target>Last name</target>
+      </trans-unit>
+      <trans-unit id="1e884e3078d9978e216a027ecd57fb34">
+        <source>E-mail</source>
+        <target>E-mail</target>
+      </trans-unit>
+      <trans-unit id="42a7b2626eae970122e01f65af2f5092">
+        <source>No data</source>
+        <target>No data</target>
+      </trans-unit>
+      <trans-unit id="0a78ba5e7f9c42fc79adf8753a98cc44">
+        <source>Products in reminded carts</source>
+        <target>Products in reminded carts</target>
+      </trans-unit>
+      <trans-unit id="49ee3087348e8d44e1feda1917443987">
+        <source>Name</source>
+        <target>Name</target>
+      </trans-unit>
+      <trans-unit id="77306e26957e0da36a8e46ebffe650d3">
+        <source>Average quantity</source>
+        <target>Average quantity</target>
+      </trans-unit>
+      <trans-unit id="35e76d3bc9135846e973e04d8371f79c">
+        <source>Last left in a cart</source>
+        <target>Last left in a cart</target>
+      </trans-unit>
+      <trans-unit id="871c4db6f33f6ec2dd70fe41c9609f61">
+        <source>Generate a discount code</source>
+        <target>Generate a discount code</target>
+      </trans-unit>
+      <trans-unit id="f6368f85bb1dab94ad113bd0660b3592">
+        <source>Discount in percent</source>
+        <target>Discount in percent</target>
+      </trans-unit>
+      <trans-unit id="f77eb178ef458949c4a5fcdfd461a96c">
+        <source>Send the e-mail after</source>
+        <target>Send the e-mail after</target>
+      </trans-unit>
+      <trans-unit id="910ebf5731ec9505ee88cd6ed46ed2f4">
+        <source>Time from the last change of the cart. Later reminders for the same cart are counted from the previous one.</source>
+        <target>Time from the last change of the cart. Later reminders for the same cart are counted from the previous one.</target>
+      </trans-unit>
+      <trans-unit id="4b040f8d256d0bb9018fa7a5c5430ba5">
+        <source>Delay unit</source>
+        <target>Delay unit</target>
+      </trans-unit>
+      <trans-unit id="fda0848668bfcb21841261562be2a6c1">
+        <source>Code validity (hours)</source>
+        <target>Code validity (hours)</target>
+      </trans-unit>
+      <trans-unit id="307153ccbbc63c48ee37533e65ccb0d2">
+        <source>The code can be used for this many hours after the e-mail is sent.</source>
+        <target>The code can be used for this many hours after the e-mail is sent.</target>
+      </trans-unit>
+      <trans-unit id="c0310b97cd558ac1cc6477d9f09fec27">
+        <source>Send to customer group</source>
+        <target>Send to customer group</target>
+      </trans-unit>
+      <trans-unit id="2d215397ba64ff2d9052531b787ef6f5">
+        <source>E-mail subject</source>
+        <target>E-mail subject</target>
+      </trans-unit>
+      <trans-unit id="c9c90cd818f0a82bdd474775cabdc436">
+        <source>E-mail message</source>
+        <target>E-mail message</target>
+      </trans-unit>
+      <trans-unit id="2b0f63900044b212554fdf1f5e4c62a4">
+        <source>Available tags: %s</source>
+        <target>Available tags: %s</target>
+      </trans-unit>
+      <trans-unit id="ec53a8c4f07baed5d8825072c89799be">
+        <source>Status</source>
+        <target>Status</target>
+      </trans-unit>
+      <trans-unit id="00d23a76e43b46dae9ec7aa9dcbebb32">
+        <source>Enabled</source>
+        <target>Enabled</target>
+      </trans-unit>
+      <trans-unit id="b9f5c797ebbf55adccdd8539a65a0241">
+        <source>Disabled</source>
+        <target>Disabled</target>
+      </trans-unit>
+      <trans-unit id="9ea67be453eaccf020697b4654fc021a">
+        <source>Save and stay</source>
+        <target>Save and stay</target>
+      </trans-unit>
+      <trans-unit id="0eceeb45861f9585dd7a97a3e36f85c6">
+        <source>Created</source>
+        <target>Created</target>
+      </trans-unit>
+      <trans-unit id="aa74397584da0fd719c7f349ba31e399">
+        <source>Discount code</source>
+        <target>Discount code</target>
+      </trans-unit>
+      <trans-unit id="104d9898c04874d0fbac36e125fa1369">
+        <source>Discount</source>
+        <target>Discount</target>
+      </trans-unit>
+      <trans-unit id="8f497c1a3d15af9e0c215019f26b887d">
+        <source>Delay</source>
+        <target>Delay</target>
+      </trans-unit>
+      <trans-unit id="5142a8e515708f70ce5e5aa793ba79c4">
+        <source>Code validity</source>
+        <target>Code validity</target>
+      </trans-unit>
+      <trans-unit id="c38266740494aa4980d05c606fccac10">
+        <source>Customer group</source>
+        <target>Customer group</target>
+      </trans-unit>
+      <trans-unit id="7f8c0283f16925caed8e632086b81b9c">
+        <source>Sent</source>
+        <target>Sent</target>
+      </trans-unit>
+      <trans-unit id="5ae99e5d62d0e5d76df59ed0f50733a8">
+        <source>Run at</source>
+        <target>Run at</target>
+      </trans-unit>
+      <trans-unit id="b5a7adde1af5c87d7fd797b6245c2a39">
+        <source>Description</source>
+        <target>Description</target>
+      </trans-unit>
+      <trans-unit id="f60c23027b6e645194948d3b55157092">
+        <source>Claim your discount and complete your order!</source>
+        <target>Claim your discount and complete your order!</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
