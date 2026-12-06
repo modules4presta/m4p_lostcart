@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file.
 
+## [2.5.2] - 2026-12-06
+
+### Changed
+
+- Prices in the product list of the e-mail and test messages follow the format of the language the e-mail is
+  written in (for example `47,04 zł` in Polish and `zł47.04` in English), whatever the language of the cron
+  request.
+- The e-mail subject is set per language in the rule form and stored with the message in
+  `m4p_lostcart_rules_html`. The subject in the default language is required; a language without its own subject
+  uses it. The upgrade copies the current subject of each rule to all its languages.
+
 ## [2.5.1] - 2026-12-06
 
 ### Changed

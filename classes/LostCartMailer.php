@@ -65,7 +65,7 @@ class LostCartMailer
     public static function renderList(array $lines, float $total, string $currencyIso, string $locale): string
     {
         $module = Module::getInstanceByName('m4p_lostcart');
-        $priceLocale = Tools::getContextLocale(Context::getContext());
+        $priceLocale = self::getPriceLocale($locale);
         $cell = 'font-family:Open sans, arial, sans-serif;font-size:14px;line-height:20px;color:#363A41;padding:10px 6px;border-bottom:1px solid #DFDFDF;';
 
         $html = '<table border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;">';
@@ -86,6 +86,21 @@ class LostCartMailer
             . '<td align="right" style="' . $cell . 'border-bottom:0;white-space:nowrap;font-weight:700;">' . $priceLocale->formatPrice($total, $currencyIso) . '</td></tr>';
 
         return $html . '</table>';
+    }
+
+    /**
+     * Price format of the given language (e.g. "pl-PL", "en-US"), whatever the language of the request.
+     *
+     * @return \PrestaShop\PrestaShop\Core\Localization\Locale
+     */
+    private static function getPriceLocale(string $locale)
+    {
+        $context = Context::getContext()->cloneContext();
+        $context->language = new Language();
+        $context->language->locale = $locale;
+        $context->currentLocale = null;
+
+        return Tools::getContextLocale($context);
     }
 
     /**
