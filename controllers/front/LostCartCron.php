@@ -73,10 +73,11 @@ class m4p_lostcartLostCartCronModuleFrontController extends ModuleFrontControlle
         }
 
         $idLang = (int) $cart['id_lang'];
-        $message = Db::getInstance()->getValue('SELECT `html` FROM `' . _DB_PREFIX_ . 'm4p_lostcart_rules_html` WHERE `id_rule` = ' . (int) $rule['rule_id'] . ' AND `id_lang` = ' . $idLang);
-        if (!$message) {
+        $content = PrestaLostCartForms::getMessage($rule, $idLang);
+        if (!$content) {
             return false;
         }
+        $message = $content['html'];
 
         $codeTags = array_fill_keys(LostCartMailer::CODE_TAGS, '');
         if (M4p_Lostcart::ruleHasCode($rule)) {
@@ -111,7 +112,7 @@ class m4p_lostcartLostCartCronModuleFrontController extends ModuleFrontControlle
             '{list}' => LostCartMailer::renderList($lines, (float) $cartObject->getOrderTotal(true, Cart::ONLY_PRODUCTS), $currencyIso, $locale),
             '{shop_name}' => Configuration::get('PS_SHOP_NAME'),
         ];
-        $subject = trim(LostCartMailer::replaceTags($rule['title'], $tags));
+        $subject = trim(LostCartMailer::replaceTags($content['title'], $tags));
         $customer = new Customer((int) $cart['id_customer']);
 
         if (!LostCartMailer::send($idLang, $subject, LostCartMailer::replaceTags($message, $tags), $tags['{url}'], $customer, $cart['email'])) {

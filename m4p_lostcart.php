@@ -37,7 +37,7 @@ class M4p_Lostcart extends Module
     {
         $this->name = 'm4p_lostcart';
         $this->tab = 'emailing';
-        $this->version = '2.5.1';
+        $this->version = '2.5.2';
         $this->author = 'Modules4Presta';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -145,6 +145,7 @@ class M4p_Lostcart extends Module
                 `id_html` int(11) NOT NULL AUTO_INCREMENT,
                 `id_rule` int(11) NOT NULL,
                 `html` text NOT NULL,
+                `title` varchar(255) DEFAULT NULL,
                 `id_lang` int(11) NOT NULL,
                 PRIMARY KEY (`id_html`),
                 KEY `id_rule` (`id_rule`)
@@ -166,16 +167,13 @@ class M4p_Lostcart extends Module
     private function insertDefaultRules(): void
     {
         $defaultLocale = (new Language((int) Configuration::get('PS_LANG_DEFAULT')))->locale;
-        $rules = [
-            [24, $this->trans('Your products are waiting in the cart', [], 'Modules.M4plostcart.Admin', $defaultLocale)],
-            [72, $this->trans('Reminder: the products in your cart', [], 'Modules.M4plostcart.Admin', $defaultLocale)],
-        ];
+        $rules = [24, 72];
         $groups = array_unique(array_filter([
             (int) Configuration::get('PS_GUEST_GROUP'),
             (int) Configuration::get('PS_CUSTOMER_GROUP'),
         ]));
         foreach ($groups as $idGroup) {
-            foreach ($rules as [$delay, $title]) {
+            foreach ($rules as $delay) {
                 Db::getInstance()->insert('m4p_lostcart_rules', [
                     'created_date' => date('Y-m-d H:i:s'),
                     'discount_active' => 'NO',
@@ -185,18 +183,26 @@ class M4p_Lostcart extends Module
                     'recipient' => (string) $idGroup,
                     'is_active' => 1,
                     'expiration' => 72,
-                    'title' => pSQL($title),
+                    'title' => pSQL($this->getDefaultTitle($delay, $defaultLocale)),
                 ]);
                 $idRule = (int) Db::getInstance()->Insert_ID();
                 foreach (Language::getLanguages(false) as $lang) {
                     Db::getInstance()->insert('m4p_lostcart_rules_html', [
                         'id_rule' => $idRule,
                         'html' => pSQL($this->getDefaultHtml($lang['locale'], false), true),
+                        'title' => pSQL($this->getDefaultTitle($delay, $lang['locale'])),
                         'id_lang' => (int) $lang['id_lang'],
                     ]);
                 }
             }
         }
+    }
+
+    private function getDefaultTitle(int $delay, string $locale): string
+    {
+        return $delay > 24
+            ? $this->trans('Reminder: the products in your cart', [], 'Modules.M4plostcart.Admin', $locale)
+            : $this->trans('Your products are waiting in the cart', [], 'Modules.M4plostcart.Admin', $locale);
     }
 
     /**

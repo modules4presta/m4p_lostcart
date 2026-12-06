@@ -100,6 +100,7 @@ class PrestaLostCartForms
                 'type' => 'text',
                 'name' => 'title',
                 'required' => true,
+                'lang' => true,
                 'label' => self::$module->trans('E-mail subject', [], 'Modules.M4plostcart.Admin'),
             ],
             [
@@ -190,6 +191,24 @@ class PrestaLostCartForms
         return Db::getInstance()->getRow($query->build()) ?: [];
     }
 
+    /**
+     * Message and subject of a rule in one language; the subject falls back to the rule's default one.
+     *
+     * @return array{html: string, title: string}|null null when the rule has no message in this language
+     */
+    public static function getMessage(array $rule, int $idLang): ?array
+    {
+        $row = Db::getInstance()->getRow('SELECT `html`, `title` FROM `' . _DB_PREFIX_ . 'm4p_lostcart_rules_html` WHERE `id_rule` = ' . (int) $rule['rule_id'] . ' AND `id_lang` = ' . $idLang);
+        if (!$row || (string) $row['html'] === '') {
+            return null;
+        }
+
+        return [
+            'html' => (string) $row['html'],
+            'title' => (string) $row['title'] !== '' ? (string) $row['title'] : (string) $rule['title'],
+        ];
+    }
+
     public static function getRulesListValues(): array
     {
         $query = new DbQuery();
@@ -225,7 +244,6 @@ class PrestaLostCartForms
             'delay' => '',
             'delay_type' => 'days',
             'recipient' => (string) Configuration::get('PS_CUSTOMER_GROUP'),
-            'title' => self::$module->trans('Claim your discount and complete your order!', [], 'Modules.M4plostcart.Admin'),
             'is_active' => '1',
             'expiration' => '24',
         ];
@@ -234,23 +252,31 @@ class PrestaLostCartForms
         }
 
         $html = [];
+        $titles = [];
         foreach ($languages as $language) {
-            $html[(int) $language['id_lang']] = $isNew ? self::$module->getDefaultHtml($language['locale'], true) : '';
+            $idLang = (int) $language['id_lang'];
+            $html[$idLang] = $isNew ? self::$module->getDefaultHtml($language['locale'], true) : '';
+            $titles[$idLang] = $isNew ? self::$module->trans('Claim your discount and complete your order!', [], 'Modules.M4plostcart.Admin', $language['locale']) : (string) ($data['title'] ?? '');
         }
         if (!$isNew) {
-            $rows = Db::getInstance()->executeS('SELECT `id_lang`, `html` FROM `' . _DB_PREFIX_ . 'm4p_lostcart_rules_html` WHERE `id_rule` = ' . $ruleId);
+            $rows = Db::getInstance()->executeS('SELECT `id_lang`, `html`, `title` FROM `' . _DB_PREFIX_ . 'm4p_lostcart_rules_html` WHERE `id_rule` = ' . $ruleId);
             foreach ($rows ?: [] as $row) {
                 $html[(int) $row['id_lang']] = $row['html'];
+                if ((string) $row['title'] !== '') {
+                    $titles[(int) $row['id_lang']] = $row['title'];
+                }
             }
         }
 
-        $values = ['html' => $html];
-        foreach (['discount_active', 'discount', 'delay', 'delay_type', 'recipient', 'title', 'is_active', 'expiration'] as $field) {
+        $values = ['html' => $html, 'title' => $titles];
+        foreach (['discount_active', 'discount', 'delay', 'delay_type', 'recipient', 'is_active', 'expiration'] as $field) {
             $values[$field] = $isSubmit ? Tools::getValue($field) : $data[$field];
         }
         if ($isSubmit) {
             foreach ($languages as $language) {
-                $values['html'][(int) $language['id_lang']] = Tools::getValue('html_' . (int) $language['id_lang']);
+                $idLang = (int) $language['id_lang'];
+                $values['html'][$idLang] = Tools::getValue('html_' . $idLang);
+                $values['title'][$idLang] = Tools::getValue('title_' . $idLang);
             }
         }
 
@@ -277,12 +303,16 @@ class PrestaLostCartForms
      */
     public static function validateRule(): array
     {
+        $errors = [];
+        if (trim((string) Tools::getValue('title_' . (int) Configuration::get('PS_LANG_DEFAULT'))) === '') {
+            $errors[] = self::$module->trans('Enter the e-mail subject in the default language.', [], 'Modules.M4plostcart.Admin');
+        }
         $discount = (int) Tools::getValue('discount');
         if (Tools::getValue('discount_active') !== 'NO' && ($discount < 1 || $discount > 100)) {
-            return [self::$module->trans('Enter a discount from 1 to 100 percent or set Generate a discount code to No.', [], 'Modules.M4plostcart.Admin')];
+            $errors[] = self::$module->trans('Enter a discount from 1 to 100 percent or set Generate a discount code to No.', [], 'Modules.M4plostcart.Admin');
         }
 
-        return [];
+        return $errors;
     }
 
     /**
@@ -302,7 +332,7 @@ class PrestaLostCartForms
             'recipient' => (string) (int) Tools::getValue('recipient'),
             'is_active' => (int) (bool) Tools::getValue('is_active'),
             'expiration' => max(1, (int) Tools::getValue('expiration')),
-            'title' => pSQL(Tools::getValue('title')),
+            'title' => pSQL(trim((string) Tools::getValue('title_' . (int) Configuration::get('PS_LANG_DEFAULT')))),
         ];
 
         $db = Db::getInstance();
@@ -318,12 +348,15 @@ class PrestaLostCartForms
 
         foreach (Context::getContext()->controller->getLanguages() as $language) {
             $idLang = (int) $language['id_lang'];
-            $html = pSQL(Tools::getValue('html_' . $idLang), true);
+            $row = [
+                'html' => pSQL(Tools::getValue('html_' . $idLang), true),
+                'title' => pSQL(trim((string) Tools::getValue('title_' . $idLang))),
+            ];
             $idHtml = (int) $db->getValue('SELECT `id_html` FROM `' . _DB_PREFIX_ . 'm4p_lostcart_rules_html` WHERE `id_lang` = ' . $idLang . ' AND `id_rule` = ' . $ruleId);
             if ($idHtml) {
-                $db->update('m4p_lostcart_rules_html', ['html' => $html], 'id_html = ' . $idHtml);
+                $db->update('m4p_lostcart_rules_html', $row, 'id_html = ' . $idHtml);
             } else {
-                $db->insert('m4p_lostcart_rules_html', ['html' => $html, 'id_rule' => $ruleId, 'id_lang' => $idLang]);
+                $db->insert('m4p_lostcart_rules_html', $row + ['id_rule' => $ruleId, 'id_lang' => $idLang]);
             }
         }
 

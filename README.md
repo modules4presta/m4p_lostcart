@@ -24,7 +24,7 @@ The module finds the latest unordered cart of every customer, checks it against 
 - **Rules per customer group** – for example a reminder after 24 hours for customers and a second one after 72 hours, or a discount only for a chosen customer group
 - **Optional discount code** – percentage, validity in hours, can be limited to one category and set to combine or not with other discounts
 - **Cart contents in the e-mail** – photo, name, combination, quantity and line total, formatted in the cart's currency
-- **E-mail text per language** – edited with the editor in the rule form; tags: `{discount}` `{code}` `{url}` `{date}` `{time}` `{list}` `{shop_name}`
+- **E-mail subject and text per language** – edited in the rule form; tags: `{discount}` `{code}` `{url}` `{date}` `{time}` `{list}` `{shop_name}`
 - **Reports** – sent e-mails and cron runs in the back office
 - **Test messages** – send every enabled rule to your own address before going live
 

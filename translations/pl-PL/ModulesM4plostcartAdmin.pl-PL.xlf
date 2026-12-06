@@ -10,13 +10,13 @@
         <source>Sends reminder e-mails with an optional one-time discount code to customers who left products in the cart.</source>
         <target>Wysyła przypomnienia e-mailem, z opcjonalnym jednorazowym kodem rabatowym, do klientów, którzy zostawili produkty w koszyku.</target>
       </trans-unit>
-      <trans-unit id="b9abbe112d612ca415138e67bbbe2b27">
-        <source>Your products are waiting in the cart</source>
-        <target>Twoje produkty czekają w koszyku</target>
-      </trans-unit>
       <trans-unit id="b4f202121b2381022d757de80b7cabc1">
         <source>Reminder: the products in your cart</source>
         <target>Przypomnienie: produkty w Twoim koszyku</target>
+      </trans-unit>
+      <trans-unit id="b9abbe112d612ca415138e67bbbe2b27">
+        <source>Your products are waiting in the cart</source>
+        <target>Twoje produkty czekają w koszyku</target>
       </trans-unit>
       <trans-unit id="438960bba156cdeb3696bb26b39ba3ca">
         <source>%count% day|%count% days</source>
@@ -301,6 +301,10 @@
       <trans-unit id="f60c23027b6e645194948d3b55157092">
         <source>Claim your discount and complete your order!</source>
         <target>Odbierz rabat i dokończ zamówienie!</target>
+      </trans-unit>
+      <trans-unit id="ca4051adcc1188de6c09544d873a333e">
+        <source>Enter the e-mail subject in the default language.</source>
+        <target>Wpisz temat e-maila w języku domyślnym.</target>
       </trans-unit>
       <trans-unit id="4c64915c093fad989fea3e614380565b">
         <source>Enter a discount from 1 to 100 percent or set Generate a discount code to No.</source>
