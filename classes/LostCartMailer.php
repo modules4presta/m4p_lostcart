@@ -24,6 +24,29 @@ class LostCartMailer
         '{lista}' => '{list}',
     ];
 
+    public const CODE_TAGS = ['{discount}', '{code}', '{date}', '{time}', '{rabat}', '{kod}', '{data}', '{godzina}'];
+
+    private const TEXT_BLOCK = 'p|h[1-6]|li|div|blockquote|small';
+
+    /**
+     * Message of a rule without a discount code: removes each innermost paragraph, heading, list item or
+     * block that holds a code tag, then any code tag left elsewhere.
+     */
+    public static function removeCodeWording(string $html): string
+    {
+        $tags = implode('|', array_map(static function (string $tag): string {
+            return preg_quote($tag, '#');
+        }, self::CODE_TAGS));
+        $leafContent = '(?:(?!</?(?:' . self::TEXT_BLOCK . ')\b).)*?';
+        $html = (string) preg_replace(
+            '#<(' . self::TEXT_BLOCK . ')\b[^>]*>' . $leafContent . '(?:' . $tags . ')' . $leafContent . '</\1\s*>#is',
+            '',
+            $html
+        );
+
+        return str_replace(self::CODE_TAGS, '', $html);
+    }
+
     /**
      * @param array<string, string> $values tag => value, e.g. ['{code}' => 'ABC123']
      */
@@ -80,7 +103,7 @@ class LostCartMailer
             return false;
         }
 
-        $plain = trim(html_entity_decode(strip_tags(preg_replace('#<(br|/p|/tr|/h[1-6])\b[^>]*>#i', "\n", $body)), ENT_QUOTES, 'UTF-8'));
+        $plain = trim(html_entity_decode(strip_tags(preg_replace(['#<(br|/p|/tr|/h[1-6])\b[^>]*>#i', '#</t[dh]>#i'], ["\n", ' '], $body)), ENT_QUOTES, 'UTF-8'));
         $vars = [
             '{firstname}' => $customer->firstname,
             '{lastname}' => $customer->lastname,

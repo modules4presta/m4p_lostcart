@@ -14,6 +14,8 @@ if (!defined('_PS_VERSION_')) {
     exit;
 }
 
+use Symfony\Component\Translation\IdentityTranslator;
+
 require_once __DIR__ . '/classes/PrestaLostCartForms.php';
 require_once __DIR__ . '/classes/LostCartMailer.php';
 
@@ -35,7 +37,7 @@ class M4p_Lostcart extends Module
     {
         $this->name = 'm4p_lostcart';
         $this->tab = 'emailing';
-        $this->version = '2.5.0';
+        $this->version = '2.5.1';
         $this->author = 'Modules4Presta';
         $this->need_instance = 0;
         $this->bootstrap = true;
@@ -216,6 +218,38 @@ class M4p_Lostcart extends Module
         return $html;
     }
 
+    /**
+     * A rule creates a discount code only when it is switched on and the discount is above zero.
+     */
+    public static function ruleHasCode(array $rule): bool
+    {
+        return ($rule['discount_active'] ?? '') === 'YES' && (int) ($rule['discount'] ?? 0) > 0;
+    }
+
+    /**
+     * Amount with the unit in the plural form of the language, e.g. "1 godzina", "3 godziny", "5 godzin".
+     *
+     * @param string $unit days, hours or minutes
+     */
+    public function formatDuration(int $amount, string $unit, ?string $locale = null): string
+    {
+        $locale = $locale ?: (string) $this->context->language->locale;
+        switch ($unit) {
+            case 'days':
+                $forms = $this->trans('%count% day|%count% days', [], 'Modules.M4plostcart.Admin', $locale);
+                break;
+            case 'minutes':
+                $forms = $this->trans('%count% minute|%count% minutes', [], 'Modules.M4plostcart.Admin', $locale);
+                break;
+            default:
+                $forms = $this->trans('%count% hour|%count% hours', [], 'Modules.M4plostcart.Admin', $locale);
+        }
+
+        // The shop translator passes the catalogue locale as "pl-PL", for which Symfony always picks the first
+        // plural form; the plural rules need "pl_PL".
+        return (new IdentityTranslator())->trans($forms, ['%count%' => $amount], null, str_replace('-', '_', $locale));
+    }
+
     public function getContent()
     {
         PrestaLostCartForms::init($this);
@@ -247,7 +281,11 @@ class M4p_Lostcart extends Module
             Tools::redirectAdmin($backUrl . '&msg_success=' . urlencode($this->trans('The status was changed.', [], 'Modules.M4plostcart.Admin')));
         }
 
-        if (Tools::isSubmit('submitRule') || Tools::isSubmit('submit_and_stay')) {
+        $isRuleSubmit = Tools::isSubmit('submitRule') || Tools::isSubmit('submit_and_stay');
+        if ($isRuleSubmit) {
+            $this->formErrors = PrestaLostCartForms::validateRule();
+        }
+        if ($isRuleSubmit && !$this->formErrors) {
             try {
                 $ruleId = PrestaLostCartForms::saveRule($ruleId);
                 $saved = urlencode($this->trans('The rule was saved.', [], 'Modules.M4plostcart.Admin'));
@@ -283,7 +321,7 @@ class M4p_Lostcart extends Module
             $title = $ruleId ? $this->trans('Edit rule', [], 'Modules.M4plostcart.Admin') : $this->trans('New rule', [], 'Modules.M4plostcart.Admin');
 
             return $this->renderMessages()
-                . $this->renderForm(PrestaLostCartForms::getRuleForm($title), PrestaLostCartForms::getRuleFormValues(Tools::isSubmit('submitRule'), $ruleId), $backUrl, $formUrl);
+                . $this->renderForm(PrestaLostCartForms::getRuleForm($title), PrestaLostCartForms::getRuleFormValues($isRuleSubmit, $ruleId), $backUrl, $formUrl);
         }
 
         return $this->renderMessages() . $this->renderRulesList() . $this->renderPanel($backUrl);
@@ -384,19 +422,14 @@ class M4p_Lostcart extends Module
         $helper->identifier = 'rule_id';
         $helper->actions = ['edit', 'delete'];
 
-        $units = [
-            'days' => $this->trans('days', [], 'Modules.M4plostcart.Admin'),
-            'hours' => $this->trans('hours', [], 'Modules.M4plostcart.Admin'),
-            'minutes' => $this->trans('minutes', [], 'Modules.M4plostcart.Admin'),
-        ];
         $idLang = (int) $this->context->language->id;
         $values = PrestaLostCartForms::getRulesListValues();
         foreach ($values as &$value) {
-            $withDiscount = $value['discount_active'] === 'YES';
+            $withDiscount = self::ruleHasCode($value);
             $value['discount_active'] = $withDiscount ? $this->trans('Yes', [], 'Modules.M4plostcart.Admin') : $this->trans('No', [], 'Modules.M4plostcart.Admin');
             $value['discount'] = $withDiscount ? $value['discount'] . '%' : '--';
-            $value['delay'] = $value['delay'] . ' ' . ($units[$value['delay_type']] ?? $value['delay_type']);
-            $value['expiration'] = $withDiscount ? $value['expiration'] . ' ' . $units['hours'] : '--';
+            $value['delay'] = $this->formatDuration((int) $value['delay'], $value['delay_type']);
+            $value['expiration'] = $withDiscount ? $this->formatDuration((int) $value['expiration'], 'hours') : '--';
             $value['recipient'] = Db::getInstance()->getValue('SELECT `name` FROM `' . _DB_PREFIX_ . 'group_lang` WHERE `id_group` = ' . (int) $value['recipient'] . ' AND `id_lang` = ' . $idLang);
         }
         unset($value);

@@ -49,11 +49,16 @@ class m4p_lostcartLostCartTestModuleFrontController extends ModuleFrontControlle
             if (!$message) {
                 continue;
             }
-            $tags = [
-                '{discount}' => (string) $rule['discount'],
-                '{code}' => 'TEST1234',
-                '{date}' => $expiresAt->format('d.m.Y'),
-                '{time}' => $expiresAt->format('H:i'),
+            $codeTags = array_fill_keys(LostCartMailer::CODE_TAGS, '');
+            if (M4p_Lostcart::ruleHasCode($rule)) {
+                $codeTags['{discount}'] = (string) (int) $rule['discount'];
+                $codeTags['{code}'] = 'TEST1234';
+                $codeTags['{date}'] = $expiresAt->format('d.m.Y');
+                $codeTags['{time}'] = $expiresAt->format('H:i');
+            } else {
+                $message = LostCartMailer::removeCodeWording($message);
+            }
+            $tags = $codeTags + [
                 '{url}' => $this->context->link->getPageLink('index', true, $idLang),
                 '{list}' => $list,
                 '{shop_name}' => Configuration::get('PS_SHOP_NAME'),
@@ -62,7 +67,7 @@ class m4p_lostcartLostCartTestModuleFrontController extends ModuleFrontControlle
                 $customer = new Customer();
                 $customer->firstname = 'Test';
                 $customer->lastname = '';
-                if (LostCartMailer::send($idLang, LostCartMailer::replaceTags($rule['title'], $tags), LostCartMailer::replaceTags($message, $tags), $tags['{url}'], $customer, $email)) {
+                if (LostCartMailer::send($idLang, trim(LostCartMailer::replaceTags($rule['title'], $tags)), LostCartMailer::replaceTags($message, $tags), $tags['{url}'], $customer, $email)) {
                     ++$sent;
                 }
             }

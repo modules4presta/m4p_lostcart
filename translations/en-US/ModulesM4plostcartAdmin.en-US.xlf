@@ -18,6 +18,18 @@
         <source>Reminder: the products in your cart</source>
         <target>Reminder: the products in your cart</target>
       </trans-unit>
+      <trans-unit id="438960bba156cdeb3696bb26b39ba3ca">
+        <source>%count% day|%count% days</source>
+        <target>%count% day|%count% days</target>
+      </trans-unit>
+      <trans-unit id="abc357295aa3a32cf573f251a043a9a6">
+        <source>%count% minute|%count% minutes</source>
+        <target>%count% minute|%count% minutes</target>
+      </trans-unit>
+      <trans-unit id="64bcc89c6e48e7dc5056804a835a9526">
+        <source>%count% hour|%count% hours</source>
+        <target>%count% hour|%count% hours</target>
+      </trans-unit>
       <trans-unit id="9a7e58ee13cb727cb7c4acc68f4cafe5">
         <source>Settings saved.</source>
         <target>Settings saved.</target>
@@ -58,18 +70,6 @@
         <source>Abandoned cart rules</source>
         <target>Abandoned cart rules</target>
       </trans-unit>
-      <trans-unit id="44fdec47036f482b68b748f9d786801b">
-        <source>days</source>
-        <target>days</target>
-      </trans-unit>
-      <trans-unit id="73cdddd7730abfc13a55efb9f5685a3b">
-        <source>hours</source>
-        <target>hours</target>
-      </trans-unit>
-      <trans-unit id="640fd0cc0ffa0316ae087652871f4486">
-        <source>minutes</source>
-        <target>minutes</target>
-      </trans-unit>
       <trans-unit id="93cba07454f06a4a960172bbd6e2a435">
         <source>Yes</source>
         <target>Yes</target>
@@ -102,7 +102,7 @@
         <source>Reminders, every 10 minutes:</source>
         <target>Reminders, every 10 minutes:</target>
       </trans-unit>
-      <trans-unit id="22790894bea47ec65129398b261aeca0">
+      <trans-unit id="385fb7e14d878e1115beb3a2d518c772">
         <source>Removal of the discount codes this module created more than 7 days ago, once a day:</source>
         <target>Removal of the discount codes this module created more than 7 days ago, once a day:</target>
       </trans-unit>
@@ -210,6 +210,18 @@
         <source>Delay unit</source>
         <target>Delay unit</target>
       </trans-unit>
+      <trans-unit id="44fdec47036f482b68b748f9d786801b">
+        <source>days</source>
+        <target>days</target>
+      </trans-unit>
+      <trans-unit id="73cdddd7730abfc13a55efb9f5685a3b">
+        <source>hours</source>
+        <target>hours</target>
+      </trans-unit>
+      <trans-unit id="640fd0cc0ffa0316ae087652871f4486">
+        <source>minutes</source>
+        <target>minutes</target>
+      </trans-unit>
       <trans-unit id="fda0848668bfcb21841261562be2a6c1">
         <source>Code validity (hours)</source>
         <target>Code validity (hours)</target>
@@ -289,6 +301,10 @@
       <trans-unit id="f60c23027b6e645194948d3b55157092">
         <source>Claim your discount and complete your order!</source>
         <target>Claim your discount and complete your order!</target>
+      </trans-unit>
+      <trans-unit id="4c64915c093fad989fea3e614380565b">
+        <source>Enter a discount from 1 to 100 percent or set Generate a discount code to No.</source>
+        <target>Enter a discount from 1 to 100 percent or set Generate a discount code to No.</target>
       </trans-unit>
     </body>
   </file>

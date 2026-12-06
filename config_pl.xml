@@ -2,7 +2,7 @@
 <module>
 	<name>m4p_lostcart</name>
 	<displayName><![CDATA[M4P Porzucone koszyki]]></displayName>
-	<version><![CDATA[2.5.0]]></version>
+	<version><![CDATA[2.5.1]]></version>
 	<description><![CDATA[Wysyła przypomnienia e-mailem, z opcjonalnym jednorazowym kodem rabatowym, do klientów, którzy zostawili produkty w koszyku.]]></description>
 	<author><![CDATA[Modules4Presta]]></author>
 	<tab><![CDATA[emailing]]></tab>
