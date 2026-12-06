@@ -19,6 +19,9 @@ class m4p_lostcartLostCartCronModuleFrontController extends ModuleFrontControlle
     public function initContent()
     {
         parent::initContent();
+        if (Tools::getValue('action') === 'login') {
+            Tools::redirect($this->context->link->getPageLink('index'));
+        }
         header('Content-Type: text/plain; charset=utf-8');
 
         if (!hash_equals((string) Configuration::get('M4P_LOSTCART_TOKEN'), (string) Tools::getValue('token'))) {
@@ -75,10 +78,18 @@ class m4p_lostcartLostCartCronModuleFrontController extends ModuleFrontControlle
             return false;
         }
 
-        $expiresAt = (new DateTime())->modify('+' . (int) $rule['expiration'] . ' hours');
-        $code = $this->generateCode(8);
-        if (!$this->addCartRule($rule, $cart, $expiresAt->format('Y-m-d H:i:s'), $code)) {
-            return false;
+        $codeTags = array_fill_keys(LostCartMailer::CODE_TAGS, '');
+        if (M4p_Lostcart::ruleHasCode($rule)) {
+            $expiresAt = (new DateTime())->modify('+' . (int) $rule['expiration'] . ' hours');
+            $codeTags['{discount}'] = (string) (int) $rule['discount'];
+            $codeTags['{code}'] = $this->generateCode(8);
+            $codeTags['{date}'] = $expiresAt->format('d.m.Y');
+            $codeTags['{time}'] = $expiresAt->format('H:i');
+            if (!$this->addCartRule($rule, $cart, $expiresAt->format('Y-m-d H:i:s'), $codeTags['{code}'])) {
+                return false;
+            }
+        } else {
+            $message = LostCartMailer::removeCodeWording($message);
         }
 
         $cartObject = new Cart((int) $cart['id_cart']);
@@ -95,16 +106,12 @@ class m4p_lostcartLostCartCronModuleFrontController extends ModuleFrontControlle
             ];
         }
 
-        $tags = [
-            '{discount}' => (string) $rule['discount'],
-            '{code}' => $code,
-            '{date}' => $expiresAt->format('d.m.Y'),
-            '{time}' => $expiresAt->format('H:i'),
+        $tags = $codeTags + [
             '{url}' => $this->getRecoverUrl((int) $cart['id_cart'], $idLang),
             '{list}' => LostCartMailer::renderList($lines, (float) $cartObject->getOrderTotal(true, Cart::ONLY_PRODUCTS), $currencyIso, $locale),
             '{shop_name}' => Configuration::get('PS_SHOP_NAME'),
         ];
-        $subject = LostCartMailer::replaceTags($rule['title'], $tags);
+        $subject = trim(LostCartMailer::replaceTags($rule['title'], $tags));
         $customer = new Customer((int) $cart['id_customer']);
 
         if (!LostCartMailer::send($idLang, $subject, LostCartMailer::replaceTags($message, $tags), $tags['{url}'], $customer, $cart['email'])) {
@@ -155,10 +162,6 @@ class m4p_lostcartLostCartCronModuleFrontController extends ModuleFrontControlle
 
     private function addCartRule(array $rule, array $cart, string $expiresAt, string $code): bool
     {
-        if ((int) $rule['discount'] <= 0) {
-            return true;
-        }
-
         $db = Db::getInstance();
         $categoryRestriction = (int) Configuration::get('PHLOSTCART_CATEGORY_ACTIVE') === 1;
         $now = date('Y-m-d H:i:s');
@@ -268,13 +271,14 @@ class m4p_lostcartLostCartCronModuleFrontController extends ModuleFrontControlle
 
     private function logRun(array $rule, string $email): void
     {
-        if ($rule['discount_active'] !== 'YES') {
+        if (!M4p_Lostcart::ruleHasCode($rule)) {
             return;
         }
+        $delay = $this->module->formatDuration((int) $rule['delay'], $rule['delay_type'], 'en-US');
         Db::getInstance()->insert('m4p_lostcart_rules_history_cron', [
             'date' => date('Y-m-d H:i:s'),
             'sent' => 1,
-            'title' => pSQL('Discount ' . (int) $rule['discount'] . '% sent after ' . (int) $rule['delay'] . ' ' . $rule['delay_type'] . ' to ' . $email),
+            'title' => pSQL('Discount ' . (int) $rule['discount'] . '% sent after ' . $delay . ' to ' . $email),
             'rule_id' => (int) $rule['rule_id'],
         ]);
     }

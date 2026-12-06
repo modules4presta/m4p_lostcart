@@ -273,6 +273,19 @@ class PrestaLostCartForms
     }
 
     /**
+     * @return string[] messages for the fields to correct, empty when the submitted rule can be saved
+     */
+    public static function validateRule(): array
+    {
+        $discount = (int) Tools::getValue('discount');
+        if (Tools::getValue('discount_active') !== 'NO' && ($discount < 1 || $discount > 100)) {
+            return [self::$module->trans('Enter a discount from 1 to 100 percent or set Generate a discount code to No.', [], 'Modules.M4plostcart.Admin')];
+        }
+
+        return [];
+    }
+
+    /**
      * @return int id of the saved rule
      *
      * @throws PrestaShopException when the rule cannot be stored
@@ -280,9 +293,10 @@ class PrestaLostCartForms
     public static function saveRule(int $ruleId): int
     {
         $delayType = Tools::getValue('delay_type');
+        $withCode = Tools::getValue('discount_active') !== 'NO';
         $fields = [
-            'discount_active' => Tools::getValue('discount_active') === 'NO' ? 'NO' : 'YES',
-            'discount' => max(0, min(100, (int) Tools::getValue('discount'))),
+            'discount_active' => $withCode ? 'YES' : 'NO',
+            'discount' => $withCode ? max(0, min(100, (int) Tools::getValue('discount'))) : 0,
             'delay' => max(0, (int) Tools::getValue('delay')),
             'delay_type' => in_array($delayType, ['days', 'hours', 'minutes'], true) ? $delayType : 'days',
             'recipient' => (string) (int) Tools::getValue('recipient'),

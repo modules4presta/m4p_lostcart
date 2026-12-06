@@ -74,7 +74,7 @@ No, not with the default settings: only customers subscribed to the newsletter o
 Only guests who gave their e-mail address at checkout and have a customer record. The default rules cover the guest and customer groups.
 
 **Can the reminder work without a discount?**
-Yes. Set **Generate a discount code** to No; the e-mail then only brings the customer back to the cart. The two default rules work this way.
+Yes. Set **Generate a discount code** to No; the e-mail then only brings the customer back to the cart. No code is created, and each paragraph, heading or list item of the message that holds `{discount}`, `{code}`, `{date}` or `{time}` is left out. The two default rules work this way.
 
 **What happens when the customer orders?**
 Carts that became an order are skipped, so no reminder is sent after a purchase.

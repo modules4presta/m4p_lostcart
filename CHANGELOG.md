@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented in this file.
 
+## [2.5.1] - 2026-12-06
+
+### Changed
+
+- A rule with **Generate a discount code** set to No creates no discount code. Its e-mail leaves out each
+  paragraph, heading or list item that holds `{discount}`, `{code}`, `{date}` or `{time}` (or the Polish tags),
+  and these tags are empty in the subject. Test messages follow the same rule.
+- A rule with a discount code needs a discount from 1 to 100 percent; the form says what to correct.
+- Links from reminder e-mails of versions before 2.4.3 (`LostCartCron` with `action=login`) open the shop home
+  page and sign no one in.
+- Delays and code validity in the rule list and the cron report use the plural forms of the language
+  (1 godzina, 2 godziny, 5 godzin); the delay units in the rule form read "godziny" and "minuty" in Polish.
+- The plain-text e-mail separates the product name, quantity and price with spaces.
+- The upgrade drops the unused columns `html` and `id_lang` of `m4p_lostcart_rules`, `html` of
+  `m4p_lostcart_rules_history` and `date_add` / `date_upd` of `m4p_lostcart_rules_html`. A message stored only in
+  the rules table is copied to `m4p_lostcart_rules_html` first.
+
 ## [2.5.0] - 2026-12-04
 
 ### Added
